@@ -1,0 +1,44 @@
+<div class="container">
+  <div class="row">
+    <div class="col-sm-12 col-md-8 col-lg-5 px-5 px-sm-0 mx-auto">
+      <h2>User sign up</h2>
+
+  <% if @user.errors.any? %>
+    <div id="error_explanation">
+      <h3><%= @user.errors.count %> errors prohibited this obj from being saved:</h3>
+      <ul>
+        <% @user.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+      <%= form_with model: @user, url: users_path, local: true do |f| %>
+        <div class="field mb-3">
+          <%= f.label :name %><br />
+          <%= f.text_field :name, autofocus: true, class: "form-control name" %>
+        </div>
+
+        <div class="field mb-3">
+          <%= f.label :email_address %><br />
+          <%= f.email_field :email_address, class: "form-control email" %>
+        </div>
+
+        <div class="field mb-3">
+          <%= f.label :password %><br />
+          <%= f.password_field :password, class: "form-control password" %>
+        </div>
+
+        <div class="field mb-3">
+          <%= f.label :password_confirmation %><br />
+          <%= f.password_field :password_confirmation, class: "form-control password_confirm" %>
+        </div>
+
+        <div class="actions">
+          <%= f.submit "Sign up", class: "btn btn-sm btn-success" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div
