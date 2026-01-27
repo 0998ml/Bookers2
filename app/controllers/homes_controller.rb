@@ -1,6 +1,5 @@
 class HomesController < ApplicationController
-  
-  allow_unauthenticated_access only: [:top, :about]
+  allow_unauthenticated_access only: [ :top, :about ]
   def top
   end
 
