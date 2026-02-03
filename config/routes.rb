@@ -10,7 +10,13 @@ Rails.application.routes.draw do
 
   resources :books, only: [ :index, :show, :edit, :create, :update, :destroy ]
 
-  resources :users, only: [ :index, :show, :edit, :update, :new, :create ]
+  resources :users, only: [:index, :show, :edit, :update, :new, :create] do
+    member do
+      get :followings, :followers
+    end
+  end
+
+  resources :relationships, only: [:create, :destroy]
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
